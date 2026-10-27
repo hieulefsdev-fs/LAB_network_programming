@@ -1,0 +1,455 @@
+import { User, UserRole, Question, ExamSession, CandidateInRoom, ExamDraft, ExamResult } from '../types';
+
+export const DEMO_USERS: Record<UserRole, User> = {
+  STUDENT: {
+    id: 'usr_student_01',
+    username: 'student',
+    fullName: 'Lê Thanh Hoàng',
+    email: 'hoang.lt@sv.dau.edu.vn',
+    role: 'STUDENT',
+    studentCode: '23CT11018',
+    className: '23CT1',
+    facultyName: 'Khoa Công nghệ Thông tin',
+    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
+    dob: '15/08/2004',
+  },
+  LECTURER: {
+    id: 'usr_lecturer_01',
+    username: 'lecturer',
+    fullName: 'ThS. Đặng Hùng Vũ',
+    email: 'vudh@dau.edu.vn',
+    role: 'LECTURER',
+    employeeCode: 'GV201809',
+    facultyName: 'Khoa Công nghệ Thông tin',
+    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200',
+    dob: '20/11/1985',
+  },
+  EXAM_MANAGEMENT: {
+    id: 'usr_management_01',
+    username: 'management',
+    fullName: 'Nguyễn Thị Bích Ngọc',
+    email: 'ngoc.ntb@dau.edu.vn',
+    role: 'EXAM_MANAGEMENT',
+    employeeCode: 'PQL004',
+    facultyName: 'Phòng Quản lý Đào tạo & Khảo thí',
+    avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200',
+    dob: '10/05/1988',
+  },
+  EXAM_OFFICE: {
+    id: 'usr_office_01',
+    username: 'exam_office',
+    fullName: 'Trần Văn Nam',
+    email: 'nam.tv@dau.edu.vn',
+    role: 'EXAM_OFFICE',
+    employeeCode: 'PKT012',
+    facultyName: 'Phòng Khảo thí & Đảm bảo chất lượng',
+    avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200',
+    dob: '12/03/1982',
+  },
+  FACULTY: {
+    id: 'usr_faculty_01',
+    username: 'faculty',
+    fullName: 'TS. Võ Tấn Duy (Trưởng Khoa CNTT)',
+    email: 'duy.vt@dau.edu.vn',
+    role: 'FACULTY',
+    employeeCode: 'KCNTT01',
+    facultyName: 'Khoa Công nghệ Thông tin',
+    avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200',
+    dob: '25/09/1980',
+  },
+  EXAM_SUPERVISOR: {
+    id: 'usr_proctor_01',
+    username: 'proctor',
+    fullName: 'ThS. Nguyễn Tấn Đạt (Cán bộ coi thi)',
+    email: 'dat.nt@dau.edu.vn',
+    role: 'EXAM_SUPERVISOR',
+    employeeCode: 'CBCT2026',
+    facultyName: 'Khoa Kiến trúc',
+    avatarUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=200',
+    dob: '18/07/1990',
+  },
+  TRAINING_OFFICE: {
+    id: 'usr_training_01',
+    username: 'training',
+    fullName: 'Phạm Anh Tú (Phòng Đào tạo)',
+    email: 'tu.pa@dau.edu.vn',
+    role: 'TRAINING_OFFICE',
+    employeeCode: 'PDT008',
+    facultyName: 'Phòng Đào tạo',
+    avatarUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=200',
+    dob: '08/04/1987',
+  },
+  ADMIN: {
+    id: 'usr_admin_01',
+    username: 'admin',
+    fullName: 'Quản trị viên Hệ thống DAU',
+    email: 'admin@dau.edu.vn',
+    role: 'ADMIN',
+    employeeCode: 'ADM001',
+    facultyName: 'Trung tâm CNTT & Truyền thông DAU',
+    avatarUrl: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=200',
+    dob: '01/01/1992',
+  },
+};
+
+export const MOCK_QUESTIONS: Question[] = [
+  {
+    id: 'q1',
+    code: 'LTM_001',
+    content: 'Trong mô hình OSI (Open Systems Interconnection), tầng nào chịu trách nhiệm truyền dữ liệu tin cậy giữa hai đầu cuối bằng cách sử dụng các cơ chế bắt tay 3 bước (3-way handshake)?',
+    type: 'SINGLE_CHOICE',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    chapter: 'Chương 2: Tầng Giao vận (Transport Layer)',
+    difficulty: 'EASY',
+    points: 0.25,
+    options: [
+      { id: 'opt_1a', label: 'A', content: 'Tầng Mạng (Network Layer - IP)' },
+      { id: 'opt_1b', label: 'B', content: 'Tầng Giao vận (Transport Layer - TCP)' },
+      { id: 'opt_1c', label: 'C', content: 'Tầng Liên kết dữ liệu (Data Link Layer)' },
+      { id: 'opt_1d', label: 'D', content: 'Tầng Phiên (Session Layer)' },
+    ],
+    correctOptionId: 'opt_1b',
+  },
+  {
+    id: 'q2',
+    code: 'LTM_002',
+    content: 'Khi xây dựng một ứng dụng máy khách (Client) giao tiếp qua giao thức TCP trong Java, lớp nào sau đây được sử dụng để khởi tạo kết nối tới cổng của Server?',
+    type: 'SINGLE_CHOICE',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    chapter: 'Chương 3: Lập trình Socket TCP',
+    difficulty: 'EASY',
+    points: 0.25,
+    options: [
+      { id: 'opt_2a', label: 'A', content: 'java.net.ServerSocket' },
+      { id: 'opt_2b', label: 'B', content: 'java.net.Socket' },
+      { id: 'opt_2c', label: 'C', content: 'java.net.DatagramSocket' },
+      { id: 'opt_2d', label: 'D', content: 'java.net.HttpURLConnection' },
+    ],
+    correctOptionId: 'opt_2b',
+  },
+  {
+    id: 'q3',
+    code: 'LTM_003',
+    content: 'Đặc thù trong kết cấu công trình kiến trúc trường DAU sử dụng hệ lưới cột chuẩn 6m x 6m. Trong sơ đồ mạng phòng máy đồ họa Kiến trúc, nếu một subnet có địa chỉ mạng 192.168.10.0/26, số lượng địa chỉ IP tối đa có thể gán cho máy tính là bao nhiêu?',
+    type: 'SINGLE_CHOICE',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    chapter: 'Chương 1: Tổng quan & Địa chỉ IPv4',
+    difficulty: 'MEDIUM',
+    points: 0.25,
+    options: [
+      { id: 'opt_3a', label: 'A', content: '64 địa chỉ' },
+      { id: 'opt_3b', label: 'B', content: '62 địa chỉ khả dụng' },
+      { id: 'opt_3c', label: 'C', content: '30 địa chỉ khả dụng' },
+      { id: 'opt_3d', label: 'D', content: '126 địa chỉ khả dụng' },
+    ],
+    correctOptionId: 'opt_3b',
+  },
+  {
+    id: 'q4',
+    code: 'LTM_004',
+    content: 'Phương thức ServerSocket.accept() trong lập trình mạng Java có đặc tính nào sau đây?',
+    type: 'SINGLE_CHOICE',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    chapter: 'Chương 3: Lập trình Socket TCP',
+    difficulty: 'MEDIUM',
+    points: 0.25,
+    options: [
+      { id: 'opt_4a', label: 'A', content: 'Là phương thức Non-blocking, trả về null ngay nếu không có client kết nối' },
+      { id: 'opt_4b', label: 'B', content: 'Là phương thức Blocking, treo luồng cho đến khi có một client kết nối tới' },
+      { id: 'opt_4c', label: 'C', content: 'Tự động tạo ra một Thread mới độc lập mỗi khi được gọi' },
+      { id: 'opt_4d', label: 'D', content: 'Chỉ hoạt động được với giao thức UDP' },
+    ],
+    correctOptionId: 'opt_4b',
+  },
+  {
+    id: 'q5',
+    code: 'LTM_005',
+    content: 'Để phục vụ truyền file bản vẽ kiến trúc dung lượng lớn giữa máy chủ DAU và các trạm đồ họa mà không bị nghẽn luồng xử lý chính, mô hình xử lý đa luồng nào tối ưu nhất?',
+    type: 'SINGLE_CHOICE',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    chapter: 'Chương 4: Đa luồng trong Socket Server',
+    difficulty: 'HARD',
+    points: 0.25,
+    options: [
+      { id: 'opt_5a', label: 'A', content: 'Mô hình đơn luồng lặp tuần tự (Iterative Single-thread)' },
+      { id: 'opt_5b', label: 'B', content: 'Khởi tạo luồng vô hạn: new Thread() cho từng gói dữ liệu nhỏ' },
+      { id: 'opt_5c', label: 'C', content: 'Sử dụng ThreadPool (ExecutorService) kết hợp Java NIO (Non-blocking I/O) Selector' },
+      { id: 'opt_5d', label: 'D', content: 'Sử dụng DatagramPacket kích thước 64KB không kiểm tra lỗi' },
+    ],
+    correctOptionId: 'opt_5c',
+  },
+  {
+    id: 'q6',
+    code: 'LTM_006',
+    content: 'Giao thức nào sau đây truyền dữ liệu dạng phi kết nối (Connectionless), không bảo đảm thứ tự gói tin nhưng có độ trễ cực thấp?',
+    type: 'SINGLE_CHOICE',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    chapter: 'Chương 5: Lập trình Socket UDP',
+    difficulty: 'EASY',
+    points: 0.25,
+    options: [
+      { id: 'opt_6a', label: 'A', content: 'TCP (Transmission Control Protocol)' },
+      { id: 'opt_6b', label: 'B', content: 'UDP (User Datagram Protocol)' },
+      { id: 'opt_6c', label: 'C', content: 'HTTP (Hypertext Transfer Protocol)' },
+      { id: 'opt_6d', label: 'D', content: 'FTP (File Transfer Protocol)' },
+    ],
+    correctOptionId: 'opt_6b',
+  },
+  {
+    id: 'q7',
+    code: 'LTM_007',
+    content: 'Trong RMI (Remote Method Invocation) của Java, thành phần nào đóng vai trò như một danh bạ đăng ký và tra cứu (lookup) các đối tượng từ xa?',
+    type: 'SINGLE_CHOICE',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    chapter: 'Chương 6: Cơ chế RMI trong Java',
+    difficulty: 'MEDIUM',
+    points: 0.25,
+    options: [
+      { id: 'opt_7a', label: 'A', content: 'RMI Registry' },
+      { id: 'opt_7b', label: 'B', content: 'Stub & Skeleton Generator' },
+      { id: 'opt_7c', label: 'C', content: 'Security Manager' },
+      { id: 'opt_7d', label: 'D', content: 'RemoteInterface' },
+    ],
+    correctOptionId: 'opt_7a',
+  },
+  {
+    id: 'q8',
+    code: 'LTM_008',
+    content: 'Để ngăn chặn tấn công SQL Injection khi truy vấn cơ sở dữ liệu xác thực thí sinh trong Java, kỹ thuật nào sau đây bắt buộc áp dụng?',
+    type: 'SINGLE_CHOICE',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    chapter: 'Chương 7: Bảo mật ứng dụng mạng',
+    difficulty: 'HARD',
+    points: 0.25,
+    options: [
+      { id: 'opt_8a', label: 'A', content: 'Ghép trực tiếp chuỗi: "SELECT * FROM users WHERE name = \'" + input + "\'"' },
+      { id: 'opt_8b', label: 'B', content: 'Sử dụng PreparedStatement với tham số ràng buộc dấu chấm hỏi (?)' },
+      { id: 'opt_8c', label: 'C', content: 'Mã hóa Base64 chuỗi SQL trước khi gửi' },
+      { id: 'opt_8d', label: 'D', content: 'Tắt tính năng log lỗi của cơ sở dữ liệu' },
+    ],
+    correctOptionId: 'opt_8b',
+  },
+];
+
+export const MOCK_EXAM_SESSIONS: ExamSession[] = [
+  {
+    id: 'sess_01',
+    title: 'Thi Kết Thúc Học Phần - Lập trình mạng (Kỳ 1 Năm học 2026 - 2027)',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    examDate: '19/10/2026',
+    startTime: '08:00',
+    endTime: '09:00',
+    durationMinutes: 45,
+    totalQuestions: 8,
+    roomName: 'P.PM04 - Tòa nhà A2',
+    building: 'Khu giảng đường DAU',
+    status: 'IN_PROGRESS',
+    supervisorName: 'ThS. Nguyễn Tấn Đạt',
+    isEligible: true,
+  },
+  {
+    id: 'sess_02',
+    title: 'Kiểm tra Giữa kỳ - Kiến trúc máy tính & Vi xử lý',
+    subjectName: 'Kiến trúc máy tính',
+    subjectCode: 'IT205',
+    examDate: '24/10/2026',
+    startTime: '13:30',
+    endTime: '14:30',
+    durationMinutes: 40,
+    totalQuestions: 30,
+    roomName: 'P.H301 - Tòa nhà H',
+    building: 'Khu giảng đường DAU',
+    status: 'SCHEDULED',
+    supervisorName: 'Chưa phân công',
+    isEligible: true,
+  },
+];
+
+export const MOCK_CANDIDATES: CandidateInRoom[] = [
+  {
+    id: 'cand_01',
+    studentCode: '23CT11018',
+    fullName: 'Lê Thanh Hoàng',
+    className: '23CT1',
+    roomName: 'P.PM04',
+    attendanceStatus: 'PRESENT',
+    examStatus: 'TESTING',
+    violationCount: 0,
+  },
+  {
+    id: 'cand_02',
+    studentCode: '23CT11022',
+    fullName: 'Bùi Át Du',
+    className: '23CT1',
+    roomName: 'P.PM04',
+    attendanceStatus: 'PRESENT',
+    examStatus: 'TESTING',
+    violationCount: 0,
+  },
+  {
+    id: 'cand_03',
+    studentCode: '23CT11025',
+    fullName: 'Võ Tấn Duy',
+    className: '23CT1',
+    roomName: 'P.PM04',
+    attendanceStatus: 'PRESENT',
+    examStatus: 'SUBMITTED',
+    violationCount: 0,
+  },
+  {
+    id: 'cand_04',
+    studentCode: '23CT11030',
+    fullName: 'Nguyễn Tấn Đạt',
+    className: '23CT1',
+    roomName: 'P.PM04',
+    attendanceStatus: 'NOT_CHECKED',
+    examStatus: 'NOT_STARTED',
+    violationCount: 0,
+  },
+  {
+    id: 'cand_05',
+    studentCode: '23CT11035',
+    fullName: 'Phạm Anh Tú',
+    className: '23CT1',
+    roomName: 'P.PM04',
+    attendanceStatus: 'PRESENT',
+    examStatus: 'VIOLATED',
+    violationCount: 1,
+  },
+  {
+    id: 'cand_06',
+    studentCode: '23CT11040',
+    fullName: 'Lê Đăng Hiếu',
+    className: '23CT1',
+    roomName: 'P.PM04',
+    attendanceStatus: 'ABSENT',
+    examStatus: 'NOT_STARTED',
+    violationCount: 0,
+  },
+];
+
+export const MOCK_EXAM_DRAFTS: ExamDraft[] = [
+  {
+    id: 'draft_01',
+    title: 'Đề thi Chính thức 01 - Lập trình mạng (Kỳ 1 / 2026)',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    lecturerName: 'ThS. Đặng Hùng Vũ',
+    durationMinutes: 45,
+    totalQuestions: 8,
+    status: 'UNDER_REVIEW',
+    submittedAt: '18/10/2026 14:30',
+    matrixScore: {
+      easyCount: 3,
+      mediumCount: 3,
+      hardCount: 2,
+      isMatrixMatched: true,
+    },
+    reviewComment: 'Đề thi đã thẩm định đối chiếu ma trận chuẩn 30% Dễ - 40% Trung bình - 30% Khó. Chờ ký duyệt.',
+  },
+  {
+    id: 'draft_02',
+    title: 'Đề thi Bổ sung 02 - Cơ sở dữ liệu Không gian Kiến trúc',
+    subjectName: 'Cơ sở dữ liệu',
+    subjectCode: 'IT201',
+    lecturerName: 'ThS. Đặng Hùng Vũ',
+    durationMinutes: 60,
+    totalQuestions: 40,
+    status: 'NEEDS_REVISION',
+    submittedAt: '15/10/2026 09:15',
+    reviewComment: 'Tỷ lệ câu hỏi Vận dụng cao chưa đủ theo ma trận chuẩn môn học (thiếu 4 câu). Yêu cầu bổ sung.',
+  },
+  {
+    id: 'draft_03',
+    title: 'Đề thi Chính thức 03 - Lập trình Di động Flutter/Android',
+    subjectName: 'Lập trình Di động',
+    subjectCode: 'IT308',
+    lecturerName: 'TS. Võ Tấn Duy',
+    durationMinutes: 50,
+    totalQuestions: 35,
+    status: 'APPROVED',
+    submittedAt: '12/10/2026 10:00',
+    reviewComment: 'Đã phê duyệt đề thi. Mã lưu kho: OFC_IT308_2026.',
+  },
+];
+
+export const MOCK_RESULTS: ExamResult[] = [
+  {
+    id: 'res_01',
+    examTitle: 'Thi Kết Thúc Học Phần - Lập trình mạng',
+    subjectName: 'Lập trình mạng',
+    subjectCode: 'IT302',
+    studentCode: '23CT11018',
+    fullName: 'Lê Thanh Hoàng',
+    score: 8.75,
+    maxScore: 10,
+    submittedAt: '19/10/2026 08:45',
+    isPublished: true,
+    status: 'PASSED',
+    hasAppealed: false,
+  },
+  {
+    id: 'res_02',
+    examTitle: 'Kiểm tra Giữa kỳ - Hệ quản trị Cơ sở dữ liệu',
+    subjectName: 'Cơ sở dữ liệu',
+    subjectCode: 'IT201',
+    studentCode: '23CT11018',
+    fullName: 'Lê Thanh Hoàng',
+    score: 9.0,
+    maxScore: 10,
+    submittedAt: '05/10/2026 10:15',
+    isPublished: true,
+    status: 'PASSED',
+    hasAppealed: false,
+  },
+];
+
+export const QUICK_ACCOUNTS = [
+  { username: 'student', roleLabel: 'Sinh viên', name: 'Lê Thanh Hoàng', code: '23CT11018' },
+  { username: 'teacher', roleLabel: 'Giảng viên', name: 'ThS. Đặng Hùng Vũ', code: 'GV201809' },
+  { username: 'management', roleLabel: 'Phòng Quản lý', name: 'Nguyễn Thị Bích Ngọc', code: 'PQL004' },
+  { username: 'exam_office', roleLabel: 'Phòng Khảo thí', name: 'Trần Văn Nam', code: 'PKT012' },
+  { username: 'faculty', roleLabel: 'Khoa CNTT', name: 'TS. Võ Tấn Duy', code: 'KCNTT01' },
+  { username: 'proctor', roleLabel: 'Giám sát thi', name: 'ThS. Nguyễn Tấn Đạt', code: 'CBCT2026' },
+  { username: 'training', roleLabel: 'Phòng Đào tạo', name: 'Phạm Anh Tú', code: 'PDT008' },
+  { username: 'admin', roleLabel: 'Quản trị viên', name: 'Quản trị hệ thống DAU', code: 'ADM001' },
+];
+
+export function findUserByUsername(input: string): User | null {
+  const norm = input.trim().toLowerCase();
+  if (['student', '23ct11018', 'sv', 'sinhvien'].includes(norm)) {
+    return DEMO_USERS.STUDENT;
+  }
+  if (['teacher', 'lecturer', 'gv', 'giangvien', 'vudh'].includes(norm)) {
+    return DEMO_USERS.LECTURER;
+  }
+  if (['management', 'pql', 'quanly'].includes(norm)) {
+    return DEMO_USERS.EXAM_MANAGEMENT;
+  }
+  if (['exam_office', 'office', 'pkt', 'khaothi'].includes(norm)) {
+    return DEMO_USERS.EXAM_OFFICE;
+  }
+  if (['faculty', 'khoa', 'cntt'].includes(norm)) {
+    return DEMO_USERS.FACULTY;
+  }
+  if (['proctor', 'supervisor', 'cbct', 'giamsat'].includes(norm)) {
+    return DEMO_USERS.EXAM_SUPERVISOR;
+  }
+  if (['training', 'pdt', 'daotao'].includes(norm)) {
+    return DEMO_USERS.TRAINING_OFFICE;
+  }
+  if (['admin', 'quantri', 'root'].includes(norm)) {
+    return DEMO_USERS.ADMIN;
+  }
+  return null;
+}
+
