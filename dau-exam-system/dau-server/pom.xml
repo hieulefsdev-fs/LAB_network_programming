@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>vn.edu.dau.exam</groupId><artifactId>dau-exam-system</artifactId><version>1.0.0</version></parent>
+  <artifactId>dau-server</artifactId>
+  <properties><main.class>vn.edu.dau.exam.server.ServerMain</main.class></properties>
+  <dependencies>
+    <dependency><groupId>vn.edu.dau.exam</groupId><artifactId>dau-common</artifactId></dependency>
+    <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId></dependency>
+    <dependency><groupId>com.zaxxer</groupId><artifactId>HikariCP</artifactId></dependency>
+    <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-core</artifactId></dependency>
+    <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-database-postgresql</artifactId></dependency>
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-nop</artifactId></dependency>
+    <dependency><groupId>org.mindrot</groupId><artifactId>jbcrypt</artifactId></dependency>
+    <dependency><groupId>com.formdev</groupId><artifactId>flatlaf</artifactId></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId></dependency>
+  </dependencies>
+  <build>
+    <finalName>dau-server</finalName>
+    <plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId></plugin></plugins>
+  </build>
+</project>
