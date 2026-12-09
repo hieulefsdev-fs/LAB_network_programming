@@ -64,6 +64,7 @@ public class TaiKhoanPanel extends JPanel implements ManHinh {
         n1.add(vaiTro);
         n1.add(Ui.nut("Tìm", this::taiLai));
         tuKhoa.addActionListener(e -> taiLai());
+        n1.add(Ui.nut("Thêm tài khoản...", this::them));
         n1.add(Ui.nut("Import từ Excel...", this::importExcel));
         n1.add(Ui.nut("Tải file mẫu", this::fileMau));
         n1.add(Ui.nut("Lịch sử import", this::lichSu));
@@ -96,6 +97,49 @@ public class TaiKhoanPanel extends JPanel implements ManHinh {
         TaiKhoan t = model.get(bang.getSelectedRow());
         if (t == null) Ui.loi(this, "Chọn tài khoản");
         return t;
+    }
+
+    /** Thêm một tài khoản lẻ; cùng quy tắc kiểm tra với import Excel. */
+    private void them() {
+        JTextField ten = new JTextField(18), mk = new JTextField(18), email = new JTextField(18), maSo = new JTextField(18),
+                hoTen = new JTextField(18), lopKhoa = new JTextField(18), chucVu = new JTextField(18);
+        JComboBox<String> vt = new JComboBox<>();
+        for (String v : AdDto.VAI_TRO) vt.addItem(ChucNang.tenVaiTro(v));
+        vt.setSelectedItem(ChucNang.tenVaiTro("SINH_VIEN"));
+        JPanel p = new JPanel(new GridLayout(0, 2, 6, 6));
+        p.add(new JLabel("Tên đăng nhập (*)"));
+        p.add(ten);
+        p.add(new JLabel("Mật khẩu (trống = tự sinh)"));
+        p.add(mk);
+        p.add(new JLabel("Vai trò (*)"));
+        p.add(vt);
+        p.add(new JLabel("Mã số (*)"));
+        p.add(maSo);
+        p.add(new JLabel("Họ và tên (*)"));
+        p.add(hoTen);
+        p.add(new JLabel("Email"));
+        p.add(email);
+        p.add(new JLabel("Lớp (SV) / Ký hiệu khoa (Khoa, Coi thi)"));
+        p.add(lopKhoa);
+        p.add(new JLabel("Chức vụ / Học hàm"));
+        p.add(chucVu);
+        if (JOptionPane.showConfirmDialog(this, p, "Thêm tài khoản", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
+        String vaiTro = AdDto.VAI_TRO.get(vt.getSelectedIndex());
+        Ui.goi(this, AdActions.THEM_TAI_KHOAN, new ImportTk(0, ten.getText(), mk.getText(), email.getText(), vaiTro, maSo.getText(),
+                hoTen.getText(), lopKhoa.getText(), chucVu.getText()), r -> {
+            String cap = r.getData() == null ? "" : r.getData().path("matKhau").asText("");
+            if (cap.isEmpty()) {
+                Ui.thongBao(this, r.getMessage());
+            } else {
+                JTextField f = new JTextField(cap, 20);
+                f.setEditable(false);
+                JOptionPane.showMessageDialog(this, new Object[]{r.getMessage() + ". Mật khẩu được sinh:", f,
+                        "Gửi cho người dùng qua kênh an toàn."}, "Đã thêm tài khoản", JOptionPane.INFORMATION_MESSAGE);
+            }
+            tuKhoa.setText(ten.getText().trim());
+            this.vaiTro.setSelectedIndex(0);
+            taiLai();
+        }, null);
     }
 
     private void khoa(boolean khoa) {

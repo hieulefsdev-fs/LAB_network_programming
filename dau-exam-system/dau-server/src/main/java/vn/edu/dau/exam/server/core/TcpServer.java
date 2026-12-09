@@ -3,9 +3,15 @@ package vn.edu.dau.exam.server.core;
 import vn.edu.dau.exam.server.log.LogService;
 
 import java.io.IOException;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -22,7 +28,8 @@ public class TcpServer {
         pool = Executors.newVirtualThreadPerTaskExecutor();
         Thread t = new Thread(this::acceptLoop, "tcp-accept");
         t.start();
-        LogService.get().info("Server đang lắng nghe cổng TCP " + port);
+        LogService.get().info("Server đang lắng nghe cổng TCP " + port + " - ServerSocket " + diaChiLangNghe()
+                + " - IP máy server: " + String.join(", ", ipMay()));
     }
 
     private void acceptLoop() {
@@ -49,6 +56,29 @@ public class TcpServer {
         ConnectionManager.get().dongTatCa();
         pool.shutdownNow();
         LogService.get().info("Server đã dừng (cổng " + port + ")");
+    }
+
+    /** Socket lắng nghe: 0.0.0.0:cổng nghĩa là nhận kết nối trên mọi card mạng của máy. */
+    public String diaChiLangNghe() {
+        ServerSocket ss = serverSocket;
+        return ss == null ? "-" : ss.getInetAddress().getHostAddress() + ":" + ss.getLocalPort();
+    }
+
+    /** Các địa chỉ IPv4 của máy server (client trong mạng LAN dùng các IP này để kết nối). */
+    public static List<String> ipMay() {
+        List<String> ds = new ArrayList<>();
+        try {
+            for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                if (!ni.isUp() || ni.isLoopback() || ni.isVirtual()) continue;
+                for (InetAddress a : Collections.list(ni.getInetAddresses())) {
+                    if (a instanceof Inet4Address) ds.add(a.getHostAddress());
+                }
+            }
+        } catch (IOException ignored) {
+            // không đọc được card mạng
+        }
+        ds.add("127.0.0.1");
+        return ds;
     }
 
     public boolean isRunning() { return serverSocket != null && !serverSocket.isClosed(); }

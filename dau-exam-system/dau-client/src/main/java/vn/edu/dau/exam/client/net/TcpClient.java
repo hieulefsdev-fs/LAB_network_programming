@@ -74,6 +74,12 @@ public final class TcpClient {
 
     public String diaChi() { return host + ":" + port; }
 
+    /** Đầu socket phía client (IP:cổng do hệ điều hành cấp), để đối chiếu với tab Server. */
+    public String socketCucBo() {
+        Socket s = socket;
+        return s == null ? "-" : s.getLocalAddress().getHostAddress() + ":" + s.getLocalPort();
+    }
+
     /** Gửi request và chờ response (tối đa 10 giây). Không gọi trên luồng giao diện. */
     public Message gui(String action, Object data) throws IOException {
         if (!daKetNoi()) throw new IOException("Chưa kết nối tới server");

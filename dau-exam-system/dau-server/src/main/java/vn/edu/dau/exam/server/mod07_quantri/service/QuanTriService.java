@@ -80,6 +80,21 @@ public class QuanTriService {
         }
     }
 
+    /**
+     * Admin thêm một tài khoản lẻ (ngoài đợt import), cùng quy tắc kiểm tra với import.
+     * Trả về mật khẩu sinh tự động nếu để trống, ngược lại null.
+     */
+    public String themTaiKhoan(int maAdmin, String ip, ImportTk r) throws SQLException {
+        try (Connection c = Database.ketNoi()) {
+            c.setAutoCommit(false);
+            quanTriVien(c, maAdmin);
+            String mk = taoTaiKhoan(c, null, r);
+            nhatKy(c, maAdmin, "Thêm tài khoản", ip, r.tenDangNhap().trim() + " (" + r.vaiTro() + ")");
+            c.commit();
+            return mk;
+        }
+    }
+
     /** Đổi trạng thái Hoạt động / Khóa (không xóa tài khoản). Khóa thì đóng các phiên đang mở. */
     public String khoa(int maAdmin, String ip, int maTk, boolean khoa) throws SQLException {
         if (maTk == maAdmin && khoa) throw nghiepVu("Không tự khóa tài khoản đang dùng");
@@ -178,7 +193,7 @@ public class QuanTriService {
     }
 
     /** Trả về mật khẩu sinh tự động (nếu cột mật khẩu để trống), ngược lại null. */
-    private String taoTaiKhoan(Connection c, int dot, ImportTk r) throws SQLException {
+    private String taoTaiKhoan(Connection c, Integer dot, ImportTk r) throws SQLException {
         String ten = bat(r.tenDangNhap(), "tên đăng nhập");
         if (!ten.matches("[A-Za-z0-9._-]{3,50}")) throw loi("Tên đăng nhập 3-50 ký tự, chỉ gồm chữ không dấu, số, . _ -");
         String vaiTro = bat(r.vaiTro(), "vai trò").toUpperCase();

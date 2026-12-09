@@ -26,6 +26,7 @@ public class ClientHandler implements Runnable {
             while ((line = in.readLine()) != null) {
                 if (line.isBlank()) continue;
                 s.tangSoYeuCau();
+                GoiTin.get().nhan(s, line);
                 Message res;
                 if (line.length() > Json.MAX_CHARS) {
                     res = Message.error(null, null, ErrorCode.E_JSON, "Thông điệp quá lớn");

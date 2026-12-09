@@ -3,6 +3,7 @@ package vn.edu.dau.exam.common.action;
 /** MOD-07 Quản trị hệ thống (Admin). */
 public final class AdActions {
     public static final String TAI_KHOAN_DS = "AD_TAI_KHOAN_DS";
+    public static final String THEM_TAI_KHOAN = "AD_THEM_TAI_KHOAN";
     public static final String KHOA_TAI_KHOAN = "AD_KHOA_TAI_KHOAN";
     public static final String DAT_LAI_MAT_KHAU = "AD_DAT_LAI_MAT_KHAU";
     public static final String HOC_KY_DS = "AD_HOC_KY_DS";

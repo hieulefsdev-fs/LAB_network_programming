@@ -212,7 +212,8 @@ public class MainFrame extends JFrame {
 
     private void daKetNoi(boolean ok) {
         ketNoi.setForeground(ok ? Ui.XANH : Ui.DO);
-        ketNoi.setText((ok ? "● Đã kết nối " : "● Mất kết nối ") + TcpClient.get().diaChi());
+        ketNoi.setText(ok ? "● Socket " + TcpClient.get().socketCucBo() + " → server " + TcpClient.get().diaChi()
+                : "● Mất kết nối " + TcpClient.get().diaChi());
     }
 
     private void kiemTraPing() {

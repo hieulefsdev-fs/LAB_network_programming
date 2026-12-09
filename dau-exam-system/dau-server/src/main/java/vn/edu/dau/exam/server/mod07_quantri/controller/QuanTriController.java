@@ -21,6 +21,11 @@ public final class QuanTriController {
 
         d.register(AdActions.TAI_KHOAN_DS, (s, req) -> Message.ok(req, null,
                 qt.dsTaiKhoan(Tham.chuoi(req, "tuKhoa"), Tham.chuoi(req, "vaiTro"))), AD);
+        d.register(AdActions.THEM_TAI_KHOAN, (s, req) -> {
+            AdDto.ImportTk r = Tham.dto(req, AdDto.ImportTk.class);
+            String mk = qt.themTaiKhoan(s.getMaTaiKhoan(), s.getIp(), r);
+            return Message.ok(req, "Đã thêm tài khoản " + r.tenDangNhap().trim(), mk == null ? Map.of() : Map.of("matKhau", mk));
+        }, AD);
         d.register(AdActions.KHOA_TAI_KHOAN, (s, req) -> Message.ok(req, qt.khoa(s.getMaTaiKhoan(), s.getIp(),
                 Tham.so(req, "maTaiKhoan"), Boolean.parseBoolean(Tham.chuoi(req, "khoa"))), null), AD);
         d.register(AdActions.DAT_LAI_MAT_KHAU, (s, req) -> Message.ok(req, "Đã đặt lại mật khẩu", Map.of("matKhau",

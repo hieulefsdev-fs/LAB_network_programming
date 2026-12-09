@@ -33,7 +33,9 @@ public class ClientSession {
 
     /** Gửi 1 thông điệp (1 dòng JSON). Đồng bộ để RESPONSE và EVENT không chen nhau. */
     public synchronized void send(Message m) throws IOException {
-        out.write(Json.toLine(m));
+        String dong = Json.toLine(m);
+        GoiTin.get().gui(this, dong);
+        out.write(dong);
         out.write('\n');
         out.flush();
     }
@@ -62,6 +64,8 @@ public class ClientSession {
     public Socket getSocket() { return socket; }
     public String getDiaChi() { return socket.getInetAddress().getHostAddress() + ":" + socket.getPort(); }
     public String getIp() { return socket.getInetAddress().getHostAddress(); }
+    /** Đầu socket phía server của kết nối này (IP:cổng). */
+    public String getDiaChiServer() { return socket.getLocalAddress().getHostAddress() + ":" + socket.getLocalPort(); }
     public LocalDateTime getKetNoiLuc() { return ketNoiLuc; }
     public int tangSoYeuCau() { return soYeuCau.incrementAndGet(); }
     public int getSoYeuCau() { return soYeuCau.get(); }
